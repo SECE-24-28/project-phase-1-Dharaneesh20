@@ -4,7 +4,7 @@ import java.util. *;
 public class MovieReviewSystem {
 
 	
-	private static String FILE_NAME = "reviews.txt";
+	private static String revfile = "reviews.txt";
 
 	public static void main(String[] args) 
 	{
@@ -24,17 +24,17 @@ public class MovieReviewSystem {
 			System.out.println("3. Exit");
 			System.out.print("Enter choice: ");
 
-			String choice = sc.nextLine(); 
+			int choice = sc.nextInt(); 
 
-			if ("1".equals(choice)) 
+			if (choice == 1) 
 			{
 				addReview(sc);
 			} 
-			else if ("2".equals(choice)) 
+			else if (choice == 2)) 
 			{
 				readReviews();
 			} 
-			else if ("3".equals(choice)) 
+			else if (choice == 3) 
 			{
 				running = 3; 
 			} 
@@ -61,7 +61,7 @@ public class MovieReviewSystem {
 			return;
 		}
 
-		try (FileWriter writer = new FileWriter(FILE_NAME, true)) 
+		try (FileWriter writer = new FileWriter(revfile, true)) 
 		{
 			writer.write("Movie: " + title + System.lineSeparator());
 			writer.write("Review: " + reviewText + System.lineSeparator());
@@ -77,7 +77,7 @@ public class MovieReviewSystem {
 	{
 		System.out.println();
 		System.out.println("----- All Reviews-----");
-		FileReader filereader = new FileReader(FILE_NAME);
+		FileReader filereader = new FileReader(revfile);
 		try (BufferedReader reader = new BufferedReader(filereader))
 		{
 			String line;
@@ -94,14 +94,14 @@ public class MovieReviewSystem {
 
 	private static void createFileIfMissing() 
 	{
-		File f = new File(FILE_NAME);
+		File f = new File(revfile);
 		if (!f.exists())
 		{
 			try 
 			{
 				if (f.createNewFile())
 				 {
-					System.out.println("Created new review file: " + FILE_NAME);
+					System.out.println("Created new review file: " + revfile);
 				}
 			} 
 
@@ -113,3 +113,4 @@ public class MovieReviewSystem {
 		}
 	}
 }
+
